@@ -1,6 +1,10 @@
 import { Country, InfoSourceType, mapCountryCodeToAcceptLanguage } from '@game-watch/shared';
 
-const getSwitchPlaceholder = (userCountry: Country): string => {
+const getSwitchPlaceholder = (userCountry: Country): string | undefined => {
+    if (userCountry === 'HK') {
+        return undefined;
+    }
+
     switch (userCountry) {
         case 'AT':
             return 'https://www.nintendo.at/Spiele/Nintendo-Switch-Download-Software/...';
@@ -41,7 +45,7 @@ const getSwitchPlaceholder = (userCountry: Country): string => {
     }
 };
 
-export const SourceUrlPlaceholder = (sourceType: InfoSourceType, userCountry: Country): string => {
+export const SourceUrlPlaceholder = (sourceType: InfoSourceType, userCountry: Country): string | undefined => {
     switch (sourceType) {
         case InfoSourceType.Steam:
             return 'https://store.steampowered.com/app/...';

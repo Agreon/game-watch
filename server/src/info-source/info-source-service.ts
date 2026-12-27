@@ -1,9 +1,9 @@
 import { Game, InfoSource, Notification, User } from '@game-watch/database';
 import { MANUALLY_TRIGGERED_JOB_OPTIONS, QueueType } from '@game-watch/queue';
-import { CreateInfoSourceDto, InfoSourceState, InfoSourceType } from '@game-watch/shared';
+import { CreateInfoSourceDto, InfoSourceState, InfoSourceType, SupportedCountries } from '@game-watch/shared';
 import { Ref } from '@mikro-orm/core';
 import { EntityManager } from '@mikro-orm/postgresql';
-import { Injectable } from '@nestjs/common';
+import { BadRequestException, Injectable } from '@nestjs/common';
 
 import { MapperService } from '../mapper/mapper-service';
 import { QueueService } from '../queue/queue-service';
@@ -25,6 +25,9 @@ export class InfoSourceService {
         }: CreateInfoSourceDto & { user: Ref<User> }
     ) {
         const user = await userRef.loadOrFail();
+        if (user.country === 'HK' && !SupportedCountries[type].includes('HK')) {
+            throw new BadRequestException('Source is unavailable for the selected country');
+        }
         const game = await this.entityManager.findOneOrFail(Game, gameId);
         const remoteGameId = await this.mapperService.mapUrlToResolverId(url, type, user.country);
 

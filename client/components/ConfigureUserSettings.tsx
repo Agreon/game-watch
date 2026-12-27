@@ -21,14 +21,18 @@ export const ConfigureUserSettings: React.FC = () => {
         [country]
     );
 
+    const selectedSources = country === 'HK'
+        ? interestedInSources.filter(type => availableInfoSources.includes(type))
+        : interestedInSources;
+
     const onUpdateUserSettings = useCallback(async () => {
         await updateUserSettings({
             country,
-            interestedInSources,
+            interestedInSources: selectedSources,
             email: null,
             enableEmailNotifications: false,
         });
-    }, [updateUserSettings, country, interestedInSources]);
+    }, [updateUserSettings, country, selectedSources]);
 
     return (
         <Flex px="1rem" justify="center">
@@ -69,7 +73,7 @@ export const ConfigureUserSettings: React.FC = () => {
                         size='lg'
                         colorScheme="teal"
                         isLoading={loading}
-                        disabled={loading || !interestedInSources.length}
+                        disabled={loading || !selectedSources.length}
                         onClick={onUpdateUserSettings}
                     >
                         Continue

@@ -57,15 +57,19 @@ export const ConfigureUserSettingsModal: React.FC<ModalProps> = ({ show, onClose
         type => SupportedCountries[type].includes(country)
     ), [country]);
 
+    const selectedSources = country === 'HK'
+        ? interestedInSources.filter(type => availableInfoSources.includes(type))
+        : interestedInSources;
+
     const onUpdateUserSettings = useCallback(async () => {
         await updateSettings({
             enableEmailNotifications,
             // An empty string would trigger the validation.
             email: email || null,
             country,
-            interestedInSources,
+            interestedInSources: selectedSources,
         });
-    }, [updateSettings, country, interestedInSources, enableEmailNotifications, email]);
+    }, [updateSettings, country, selectedSources, enableEmailNotifications, email]);
 
     return (
         <Modal
@@ -162,6 +166,7 @@ export const ConfigureUserSettingsModal: React.FC<ModalProps> = ({ show, onClose
                                 isLoading={loading}
                                 disabled={
                                     loading
+                                    || (country === 'HK' && !selectedSources.length)
                                     || (
                                         user.state !== UserState.Trial
                                         && enableEmailNotifications
