@@ -18,6 +18,7 @@ const countryLabels: Record<Country, string> = {
     'DE': 'Germany',
     'ES': 'Spain',
     'FR': 'France',
+    'HK': 'Hong Kong',
     'IE': 'Ireland',
     'IT': 'Italy',
     'NL': 'Netherlands',

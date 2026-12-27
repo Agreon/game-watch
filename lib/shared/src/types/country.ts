@@ -9,6 +9,7 @@ export const Countries = [
     'ES',
     'FR',
     'GB',
+    'HK',
     'IE',
     'IT',
     'NL',

@@ -16,7 +16,7 @@ interface SearchResponse {
     }
 }
 
-export const mapCountryCodeToLanguageCode = (country: Country): string => {
+export const mapCountryCodeToLanguageCode = (country: Exclude<Country, 'HK'>): string => {
     switch (country) {
         case 'DE':
         case 'CH-DE':
@@ -54,6 +54,10 @@ export class PlaystationSearcher implements InfoSearcher {
     public constructor(private readonly axios: AxiosInstance) { }
 
     public async search(search: string, { logger, userCountry }: InfoSearcherContext) {
+        if (userCountry === 'HK') {
+            return null;
+        }
+
         const {
             data: { data: { universalSearch: { results } } }
         } = await this.axios.get<SearchResponse>(

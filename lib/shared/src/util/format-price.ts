@@ -11,6 +11,7 @@ const countryUnitMap: Record<Country, string> = {
     'ES': 'EUR',
     'FR': 'EUR',
     'GB': 'GBP',
+    'HK': 'HKD',
     'IE': 'EUR',
     'IT': 'EUR',
     'NL': 'EUR',
@@ -31,7 +32,7 @@ export const formatPrice = ({ price, country }: { price?: number, country: Count
         return 'Free';
     }
 
-    return Intl.NumberFormat(country, {
+    return Intl.NumberFormat(country === 'HK' ? 'zh-HK' : country, {
         style: 'currency',
         currency: countryUnitMap[country]
     }).format(price);

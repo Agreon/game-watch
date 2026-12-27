@@ -96,9 +96,9 @@ export const SupportedCountries: Record<InfoSourceType, readonly Country[]> = {
     [InfoSourceType.Steam]: Countries,
     [InfoSourceType.Metacritic]: Countries,
     [InfoSourceType.Proton]: Countries,
-    [InfoSourceType.Switch]: Countries.filter(country => country !== 'RU' && country !== 'US'),
-    [InfoSourceType.Playstation]: Countries.filter(country => country !== 'RU'),
-    [InfoSourceType.Xbox]: Countries,
+    [InfoSourceType.Switch]: Countries.filter(country => country !== 'RU' && country !== 'US' && country !== 'HK'),
+    [InfoSourceType.Playstation]: Countries.filter(country => country !== 'RU' && country !== 'HK'),
+    [InfoSourceType.Xbox]: Countries.filter(country => country !== 'HK'),
     [InfoSourceType.Epic]: [],
 } as const;
 

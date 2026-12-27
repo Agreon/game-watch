@@ -10,10 +10,16 @@ export class SteamSearcher implements InfoSearcher {
 
     public constructor(private readonly axios: AxiosInstance) { }
 
-    public async search(search: string, { logger }: InfoSearcherContext) {
+    public async search(search: string, { logger, userCountry }: InfoSearcherContext) {
         const { data } = await this.axios.get<string>(
             'https://store.steampowered.com/search',
-            { params: { term: search, ignore_preferences: 1 } }
+            {
+                params: {
+                    term: search,
+                    ignore_preferences: 1,
+                    cc: userCountry === 'HK' ? userCountry : undefined,
+                }
+            }
         );
 
         const $ = cheerio.load(data);

@@ -36,6 +36,8 @@ export const mapCountryCodeToAcceptLanguage = (country: Country): string => {
             return 'en-us';
         case 'GB':
             return 'en-gb';
+        case 'HK':
+            return 'zh-hk';
         case 'IE':
             return 'en-ie';
         case 'ZA':

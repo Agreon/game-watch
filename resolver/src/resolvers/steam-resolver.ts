@@ -44,7 +44,9 @@ export class SteamResolver implements InfoResolver {
                 : this.getReleaseDateInformation(data.release_date.date, source.country),
             priceInformation: data.is_free
                 ? { final: 0 }
-                : this.getPriceInformation(data.price_overview ?? {}),
+                : source.country === 'HK' && data.price_overview?.currency !== 'HKD'
+                    ? undefined
+                    : this.getPriceInformation(data.price_overview ?? {}),
             isEarlyAccess: data.genres?.some(genre => genre.id === '70')
         };
     }
@@ -75,6 +77,10 @@ export class SteamResolver implements InfoResolver {
     }
 
     private parseReleaseDate(releaseDate: string, userCountry: Country) {
+        if (userCountry === 'HK' && /^\d{4} 年 \d{1,2} 月 \d{1,2} 日$/.test(releaseDate)) {
+            return parseDate(releaseDate, ['YYYY [年] M [月] D [日]']);
+        }
+
         // Transforms `CH-DE` to `de`
         const locale = (userCountry.split('-')[1] ?? userCountry.split('-')[0]).toLowerCase();
 

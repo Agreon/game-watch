@@ -20,6 +20,7 @@ const SteamApiResponseDataStructure = t.intersection([
     }),
     t.partial({
         price_overview: t.partial({
+            currency: t.string,
             initial: t.number,
             final: t.number
         }),

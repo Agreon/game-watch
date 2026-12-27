@@ -7,7 +7,7 @@ import {
     QueueType,
 } from '@game-watch/queue';
 import { CacheService, getCronForNightlySync, Logger } from '@game-watch/service';
-import { BaseGameData, Country, InfoSourceState, InfoSourceType } from '@game-watch/shared';
+import { BaseGameData, Country, InfoSourceState, InfoSourceType, SupportedCountries } from '@game-watch/shared';
 import { EntityManager } from '@mikro-orm/core';
 import axios from 'axios';
 import { Queue } from 'bullmq';
@@ -190,6 +190,10 @@ export class SearchService {
         context: InfoSearcherContext
     ): Promise<BaseGameData> {
         const { logger, userCountry } = context;
+
+        if (context.userCountry === 'HK' && !SupportedCountries[type].includes('HK')) {
+            throw new GameNotFoundError(type);
+        }
 
         const cacheKey = `${type}:${userCountry}:${search}`.toLocaleLowerCase();
         const existingData = await this.cacheService.get<BaseGameData>(cacheKey);
